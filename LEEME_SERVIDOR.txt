@@ -1,0 +1,48 @@
+NETBREAKER · Servidor de salas con código (0.3.2 ROOM CODE)
+==========================================================
+HECHO POR @BYALVARO__
+
+Qué es
+------
+Un programa pequeño (server.js) que reparte los códigos de sala y pasa los
+datos de la partida entre el anfitrión y sus amigos. Con él nadie necesita
+VPN ni abrir puertos: todos se conectan a este servidor.
+Solo hace falta subirlo UNA vez a internet. Gratis, con Render.
+
+Subirlo a Render (gratis, ~10 minutos)
+--------------------------------------
+1. GitHub: entra en github.com/new
+   - Nombre: netbreaker-server  ·  marca "Private" si quieres  ·  Create repository.
+   - Pulsa "uploading an existing file" y arrastra ESTOS archivos de esta carpeta:
+       server.js   package.json   package-lock.json
+     (NO subas la carpeta node_modules). Pulsa "Commit changes".
+2. Render: entra en render.com y regístrate con tu cuenta de GitHub.
+3. "+ New" > "Web Service" > elige el repositorio netbreaker-server
+   (si no sale, dale a "Configure GitHub" y dale acceso).
+4. Rellena:
+     Language ........ Node
+     Build Command ... npm install
+     Start Command ... node server.js
+     Instance Type ... Free
+   y pulsa "Deploy Web Service". Espera a que ponga "Live" (1-3 min).
+5. Arriba sale la dirección, algo como:
+     https://netbreaker-server-abcd.onrender.com
+   Ábrela en el navegador: debe poner "NETBREAKER servidor de salas · 0 sala(s)".
+6. En el juego: Esc > ONLINE > casilla "Servidor" > pega esa dirección.
+   (El juego la cambia solo a wss://…)
+   Pásamela y la dejo puesta dentro del juego para que tus amigos no tengan
+   que escribir nada.
+
+A tener en cuenta (plan gratis)
+-------------------------------
+- Si nadie lo usa en 15 minutos, se "duerme". La primera vez que alguien crea
+  una sala tarda hasta ~1 minuto en despertar (el juego reintenta solo).
+  Truco: abre la dirección en el navegador un minuto antes de jugar.
+- Mientras estéis jugando no se duerme.
+- Si algún día se queda corto, el plan de pago de Render quita la espera,
+  o se puede poner en cualquier otro sitio con Node.js (es el mismo server.js).
+
+Probarlo en tu PC (opcional)
+----------------------------
+Con Node.js instalado:  npm install  y luego  node server.js
+y en el juego pon de servidor:  ws://127.0.0.1:8080

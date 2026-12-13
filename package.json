@@ -1,0 +1,17 @@
+{
+  "name": "netbreaker-server",
+  "version": "0.3.2",
+  "description": "NETBREAKER: servidor de salas con código",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "@byalvaro__",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "ws": "^8.23.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
